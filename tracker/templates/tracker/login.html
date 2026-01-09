@@ -1,0 +1,154 @@
+{% extends "tracker/base.html" %}
+{% block title %}Login - Finance Tracker{% endblock %}
+
+{% load socialaccount %}
+
+{% block extra_head %}
+<style>
+  /* Clean & Professional Overrides */
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #8B5CF6 0%, #6366f1 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .login-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 420px;
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  .app-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #8B5CF6 0%, #ec4899 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem auto;
+    box-shadow: 0 10px 15px -3px rgba(139, 92, 246, 0.4);
+  }
+
+  .form-control {
+    background-color: #f3f4f6;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  .form-control:focus {
+    background-color: #ffffff;
+    border-color: #8B5CF6;
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+  }
+
+  .btn-purple {
+    background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 0.85rem;
+    border-radius: 12px;
+    transition: transform 0.1s, box-shadow 0.2s;
+  }
+
+  .btn-purple:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.5);
+    color: white;
+  }
+
+  .btn-purple:active {
+    transform: translateY(0);
+  }
+
+  .login-footer a {
+    color: #6b7280;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+
+  .login-footer a:hover {
+    color: #8B5CF6;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- We override the default container here for a centered layout -->
+<div class="container-fluid">
+  <div class="login-card mx-auto">
+    <div class="text-center mb-4">
+      <div class="app-icon">
+        <span style="color: white; font-size: 28px;">💰</span>
+      </div>
+      <h2 class="fw-bold" style="color: #1f2937; margin-bottom: 0.5rem;">Finance Tracker</h2>
+      <p class="text-muted" style="font-size: 0.95rem;">Manage your finances with ease</p>
+    </div>
+
+    <!-- Login Form -->
+    <form method="post">
+      {% csrf_token %}
+      
+      <div class="mb-3">
+        <label for="id_username" class="form-label text-muted small fw-bold">Username</label>
+        <input type="text" name="username" class="form-control" id="id_username" placeholder="e.g. John" required autofocus>
+      </div>
+      
+      <div class="mb-4">
+        <label for="id_pin" class="form-label text-muted small fw-bold">6-Digit PIN</label>
+        <input type="password" name="pin" maxlength="6" class="form-control" id="id_pin" placeholder="••••••" required>
+      </div>
+
+      <button type="submit" class="btn btn-purple w-100 mb-3 shadow-sm">
+        Sign In
+      </button>
+
+      <!-- Visual Divider -->
+      <div class="d-flex align-items-center my-4">
+        <hr class="flex-grow-1" style="border-color: #e5e7eb;">
+        <span class="px-3 text-muted small text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.5px;">or</span>
+        <hr class="flex-grow-1" style="border-color: #e5e7eb;">
+      </div>
+
+      <!-- ✅ UPDATED: Continue with Google Button -->
+      <div class="d-grid mb-4">
+        <a href="{% provider_login_url 'google' %}?next=/dashboard/" class="btn btn-outline-secondary rounded-pill d-flex align-items-center justify-content-center">
+            <!-- Google "G" Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" class="me-2">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+            </svg>
+            Continue with Google
+        </a>
+      </div>
+
+      <div class="login-footer d-flex justify-content-between mt-4 pt-3">
+        <a href="{% url 'register' %}">Create account</a>
+        <a href="{% url 'account_reset_password' %}">Forgot PIN?</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
