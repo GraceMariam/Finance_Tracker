@@ -171,5 +171,4 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 import os
 from django.core.management import call_command
 
-if 'RENDER' in os.environ and not os.path.exists('db.sqlite3'):
-    call_command('migrate', verbosity=0)
+
