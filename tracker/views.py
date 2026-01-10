@@ -6,6 +6,7 @@ from django.utils import timezone
 from django.db.models import Sum
 from django.db import IntegrityError 
 from django.contrib import messages 
+from django.shortcuts import render, redirect
 
 import pandas as pd
 import plotly.express as px
@@ -49,14 +50,16 @@ def login_view(request):
     if request.method == "POST" and form.is_valid():
         username = form.cleaned_data["username"]
         pin = form.cleaned_data["pin"]
-
+        
+        # ✅ FIX: Use PIN as PASSWORD for Django auth
         user = authenticate(request, username=username, password=pin)
         if user is not None:
             login(request, user)
-            # ✅ ROBUST FIX: Clear existing filter session to ensure clean state on new login
             request.session['dashboard_filter'] = {}
             return redirect("dashboard")
-
+        else:
+            # ✅ Add error message
+            form.add_error(None, "Invalid username or PIN")
     return render(request, "tracker/login.html", {"form": form})
 
 def logout_view(request):
