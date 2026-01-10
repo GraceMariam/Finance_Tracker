@@ -173,7 +173,7 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 import os
 if 'RENDER' in os.environ:  # Only on Render
     from django.core.management import call_command
-    call_command('create_demo_users')
+    
 
 
 
