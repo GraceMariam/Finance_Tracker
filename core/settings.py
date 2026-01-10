@@ -167,3 +167,9 @@ ACCOUNT_SETTINGS_REDIRECT_URL = "dashboard"
 # Email Configuration for Password Reset
 # Using 'console' means you will see the email in your terminal
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+# At bottom of settings.py
+import os
+from django.core.management import call_command
+
+if 'RENDER' in os.environ and not os.path.exists('db.sqlite3'):
+    call_command('migrate', verbosity=0)
