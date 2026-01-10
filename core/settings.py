@@ -169,6 +169,12 @@ ACCOUNT_SETTINGS_REDIRECT_URL = "dashboard"
 # Email Configuration for Password Reset
 # Using 'console' means you will see the email in your terminal
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+# Auto-create demo users on startup
+import os
+if 'RENDER' in os.environ:  # Only on Render
+    from django.core.management import call_command
+    call_command('create_demo_users')
+
 
 
 
